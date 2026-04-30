@@ -47,8 +47,9 @@ export default function Home() {
       }
       
       setConversation([...currentConv, { role: "assistant", content: data.reply }]);
-    } catch (err: any) {
-      setError(err.message);
+    } catch (err: unknown) {
+      const errorMessage = err instanceof Error ? err.message : "An unknown error occurred";
+      setError(errorMessage);
       // Remove the optimistic message on error or keep it and show error banner?
       // Just show error banner.
     } finally {
