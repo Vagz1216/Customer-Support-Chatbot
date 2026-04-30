@@ -156,10 +156,23 @@ The bot will successfully authenticate you as the test user and fetch the mock o
 The architecture is designed to be split across two platforms for optimal performance.
 
 ### Deploying the Frontend (Vercel)
-1. Import your repository into [Vercel](https://vercel.com/).
-2. Set the **Root Directory** to `frontend`.
-3. Add your Environment Variables (`NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY`, `CLERK_SECRET_KEY`, `BACKEND_URL`).
-4. Click **Deploy**.
+Vercel is the optimal hosting platform for the Next.js frontend, providing seamless edge deployments and automatic CI/CD.
+
+1. **Import the Repository:**
+   - Log into [Vercel](https://vercel.com/) and click **Add New Project**.
+   - Import the `Customer-Support-Chatbot` GitHub repository.
+2. **Configure Project Settings:**
+   - Set the **Root Directory** to `frontend`. This is critical as the Next.js app does not live in the repository root.
+   - Ensure the **Framework Preset** is set to `Next.js`.
+3. **Set Environment Variables:**
+   Add the following variables in the Vercel dashboard before deploying:
+   - `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY`: (From your Clerk dashboard)
+   - `CLERK_SECRET_KEY`: (From your Clerk dashboard)
+   - `CLERK_JWKS_URL`: `https://hardy-panther-3.clerk.accounts.dev/.well-known/jwks.json`
+   - `BACKEND_URL`: `http://localhost:8000` (Update this later to your live backend URL)
+4. **Deploy:**
+   - Click **Deploy**. Vercel will automatically build the `frontend` directory.
+   - Once deployed, remember to update `BACKEND_URL` in your Vercel project settings to point to your live Python backend (e.g., Render URL) and redeploy.
 
 ### Deploying the Backend (Render or Railway)
 1. Import your repository into [Render](https://render.com/) as a **Web Service**.
